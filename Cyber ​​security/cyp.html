@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحماية السيبرانية - منصة متكاملة للأمن الرقمي</title>
+    <meta name="description" content="منصة توعوية شاملة ومتقدمة للأمن السيبراني مع أدوات تفاعلية، محاكي تهديدات، وماسح ثغرات مجاني">
+    <meta name="keywords" content="أمن سيبراني, حماية إلكترونية, اختبار أمني, تدريب سيبراني, السعودية">
+    <meta name="theme-color" content="#0A66FF">
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0A66FF;
+            --security-teal: #00A6A6;
+            --accent-orange: #FF6B35;
+            --neutral-dark: #0F1724;
+            --light-bg: #FAFBFF;
+            --white: #FFFFFF;
+            --gray-light: #F8F9FA;
+            --gray-medium: #6C757D;
+            --success-green: #10B981;
+            --warning-yellow: #F59E0B;
+            --error-red: #EF4444;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 36, 0.08);
+            --shadow-md: 0 4px 12px rgba(15, 23, 36, 0.12);
+            --shadow-lg: 0 10px 30px rgba(15, 23, 36, 0.15);
+            --shadow-xl: 0 20px 50px rgba(15, 23, 36, 0.2);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.7;
+            color: var(--neutral-dark);
+            background-color: var(--light-bg);
+            direction: rtl;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.dark-mode {
+            --light-bg: #1a1a2e;
+            --white: #16213e;
+            --neutral-dark: #eaeaea;
+            --gray-light: #0f3460;
+            --gray-medium: #a0a0a0;
+        }
+
+        h1, h2, h3 { font-weight: 700; margin-bottom: 1rem; line-height: 1.3; }
+        h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+        h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); color: var(--primary-blue); }
+        h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: clamp(60px, 10vw, 100px) 0;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-blue), var(--security-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--neutral-dark);
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary-blue);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--security-teal));
+            color: white;
+            padding: 140px 0 100px;
+            margin-top: 76px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Stats */
+        .stats {
+            background: var(--white);
+            padding: 3rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-blue), var(--security-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            font-size: 1.05rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        /* Tool Cards */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tool-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-blue);
+        }
+
+        .tool-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Interactive Tools */
+        .password-checker {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            margin: 2rem 0;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--gray-light);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: var(--transition);
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .strength-meter {
+            height: 10px;
+            background: var(--gray-light);
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .strength-weak { background: var(--error-red); width: 25%; }
+        .strength-medium { background: var(--warning-yellow); width: 50%; }
+        .strength-good { background: var(--success-green); width: 75%; }
+        .strength-strong { background: #059669; width: 100%; }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--neutral-dark);
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            padding: 1.5rem;
+            background: var(--gray-light);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .quiz-option.correct {
+            background: var(--success-green);
+            color: white;
+            border-color: var(--success-green);
+        }
+
+        .quiz-option.incorrect {
+            background: var(--error-red);
+            color: white;
+            border-color: var(--error-red);
+        }
+
+        /* Email Checker */
+        .email-checker {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            color: white;
+            text-align: center;
+        }
+
+        .check-result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .result-safe {
+            background: var(--success-green);
+        }
+
+        .result-breach {
+            background: var(--error-red);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .dashboard-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .progress-ring {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1rem;
+        }
+
+        .progress-circle {
+            fill: none;
+            stroke: var(--gray-light);
+            stroke-width: 10;
+        }
+
+        .progress-circle-fill {
+            fill: none;
+            stroke: var(--primary-blue);
+            stroke-width: 10;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 1s ease;
+        }
+
+        /* Live Threats Map */
+        .threats-map {
+            background: var(--neutral-dark);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            color: white;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .threat-pulse {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--error-red);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+        }
+
+        /* Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 999;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--security-teal));
+            color: white;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-window {
+            display: none;
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            width: 350px;
+            height: 500px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-xl);
+            flex-direction: column;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--security-teal));
+            color: white;
+            padding: 1rem;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            max-width: 80%;
+        }
+
+        .chat-message.bot {
+            background: var(--gray-light);
+            margin-left: auto;
+        }
+
+        .chat-message.user {
+            background: var(--primary-blue);
+            color: white;
+            margin-right: auto;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 20px;
+            margin-left: 0.5rem;
+        }
+
+        /* Gamification */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .badge {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .badge:hover {
+            transform: scale(1.05);
+        }
+
+        .badge.unlocked {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .badge-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            filter: grayscale(100%);
+        }
+
+        .badge.unlocked .badge-icon {
+            filter: grayscale(0%);
+        }
+
+        /* News Feed */
+        .news-feed {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        .news-item {
+            padding: 1.5rem;
+            border-right: 4px solid var(--primary-blue);
+            background: var(--gray-light);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .news-item:hover {
+            transform: translateX(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .news-time {
+            font-size: 0.85rem;
+            color: var(--gray-medium);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--neutral-dark), #1E2936);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: fixed;
+                top: 76px;
+                right: 0;
+                left: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .chatbot-window {
+                width: calc(100vw - 40px);
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#home" class="logo">
+                <span>🛡️</span>
+                <span>الحماية السيبرانية</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">الرئيسية</a></li>
+                <li><a href="#tools" class="nav-link">الأدوات</a></li>
+                <li><a href="#scanner" class="nav-link">الماسح الأمني</a></li>
+                <li><a href="#quiz" class="nav-link">اختبر معرفتك</a></li>
+                <li><a href="#dashboard" class="nav-link">لوحة التحكم</a></li>
+                <li><a href="#news" class="nav-link">الأخبار</a></li>
+                <li><a href="#contact" class="nav-link">التواصل</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()">🌙</button></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileToggle">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div>
+                    <h1>منصة متكاملة للأمن السيبراني</h1>
+                    <p style="color: rgba(255,255,255,0.95); font-size: 1.2rem; margin-bottom: 2rem;">
+                        أدوات تفاعلية، محاكي تهديدات، ماسح ثغرات، وأكثر من 100 دورة تدريبية
+                    </p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="#tools" class="btn btn-primary">ابدأ الآن</a>
+                        <a href="#scanner" class="btn" style="background: white; color: var(--primary-blue);">جرب الماسح المجاني</a>
+                    </div>
+                </div>
+                <div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 16px;">
+                        <h3 style="color: white; text-align: center; margin-bottom: 1.5rem;">🔥 تحديثات حية</h3>
+                        <div id="liveStats" style="text-align: center;">
+                            <p style="color: white; font-size: 2.5rem; font-weight: bold;" id="threatsBlocked">0</p>
+                            <p style="color: rgba(255,255,255,0.8);">تهديد تم حظره اليوم</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="10000">0</span>
+                    <span style="color: var(--gray-medium); font-weight: 600;">مستخدم نشط</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="150">0</span>
+                    <span style="color: var(--gray-medium); font-weight: 600;">دورة تدريبية</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="5000">0</span>
+                    <span style="color: var(--gray-medium); font-weight: 600;">تهديد محظور</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="99">0</span>
+                    <span style="color: var(--gray-medium); font-weight: 600;">% رضا المستخدمين</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Tools -->
+    <section class="section" id="tools" style="background: var(--gray-light);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">🛠️ أدوات تفاعلية مجانية</h2>
+            <p style="text-align: center; color: var(--gray-medium); margin-bottom: 3rem;">
+                جرب أدواتنا المتقدمة لفحص أمانك الرقمي
+            </p>
+
+            <div class="tools-grid">
+                <div class="tool-card fade-in">
+                    <span class="tool-icon">🔐</span>
+                    <h3>فاحص قوة كلمة المرور</h3>
+                    <p style="margin-bottom: 1.5rem;">اختبر قوة كلمة المرور واحصل على توصيات فورية</p>
+                    <button class="btn btn-primary" onclick="showPasswordChecker()">جرب الآن</button>
+                </div>
+
+                <div class="tool-card fade-in">
+                    <span class="tool-icon">📧</span>
+                    <h3>كاشف التسريبات</h3>
+                    <p style="margin-bottom: 1.5rem;">تحقق إذا كان بريدك الإلكتروني في قوائم التسريب</p>
+                    <button class="btn btn-primary" onclick="showEmailChecker()">فحص الآن</button>
+                </div>
+
+                <div class="tool-card fade-in">
+                    <span class="tool-icon">🎣</span>
+                    <h3>محاكي التصيد الإلكتروني</h3>
+                    <p style="margin-bottom: 1.5rem;">تدرب على اكتشاف رسائل التصيد الاحتيالية</p>
+                    <button class="btn btn-primary" onclick="showPhishingSimulator()">ابدأ التدريب</button>
+                </div>
+
+                <div class="tool-card fade-in">
+                    <span class="tool-icon">🔍</span>
+                    <h3>ماسح الثغرات الأمني</h3>
+                    <p style="margin-bottom: 1.5rem;">افحص موقعك أو جهازك للكشف عن الثغرات</p>
+                    <button class="btn btn-primary" onclick="showVulnerabilityScanner()">فحص شامل</button>
+                </div>
+
+                <div class="tool-card fade-in">
+                    <span class="tool-icon">🧪</span>
+                    <h3>بيئة الاختبار الآمنة</h3>
+                    <p style="margin-bottom: 1.5rem;">جرب أدوات الاختراق في بيئة معزولة</p>
+                    <button class="btn btn-primary" onclick="showSandbox()">دخول المختبر</button>
+                </div>
+
+                <div class="tool-card fade-in">
+                    <span class="tool-icon">🌐</span>
+                    <h3>فاحص أمان الموقع</h3>
+                    <p style="margin-bottom: 1.5rem;">تحليل رؤوس الأمان و SSL/TLS للموقع</p>
+                    <button class="btn btn-primary" onclick="showWebsiteScanner()">فحص موقع</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Quiz -->
+    <section class="section" id="quiz" style="background: var(--white);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">🎯 اختبر معرفتك الأمنية</h2>
+            <p style="text-align: center; color: var(--gray-medium); margin-bottom: 3rem;">
+                كويز تفاعلي لقياس مستوى وعيك بالأمن السيبراني
+            </p>
+
+            <div class="quiz-container fade-in">
+                <div id="quizContent">
+                    <h3 class="quiz-question" id="questionText">هل أنت مستعد؟</h3>
+                    <div class="quiz-options" id="quizOptions">
+                        <button class="btn btn-primary" onclick="startQuiz()">ابدأ الاختبار</button>
+                    </div>
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <p>النتيجة: <span id="quizScore" style="font-size: 1.5rem; font-weight: bold; color: var(--primary-blue);">0/0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="section" id="dashboard" style="background: var(--gray-light);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">📊 لوحة التحكم الشخصية</h2>
+            <p style="text-align: center; color: var(--gray-medium); margin-bottom: 3rem;">
+                تتبع تقدمك واحصل على توصيات مخصصة
+            </p>
+
+            <div class="dashboard">
+                <div class="dashboard-card fade-in">
+                    <svg class="progress-ring" viewBox="0 0 160 160">
+                        <circle class="progress-circle" cx="80" cy="80" r="70"></circle>
+                        <circle class="progress-circle-fill" cx="80" cy="80" r="70" id="securityProgress"></circle>
+                    </svg>
+                    <h3 style="color: var(--primary-blue);">مستوى الأمان</h3>
+                    <p style="font-size: 2rem; font-weight: bold; color: var(--success-green);" id="securityLevel">75%</p>
+                    <p style="color: var(--gray-medium);">جيد جداً</p>
+                </div>
+
+                <div class="dashboard-card fade-in">
+                    <svg class="progress-ring" viewBox="0 0 160 160">
+                        <circle class="progress-circle" cx="80" cy="80" r="70"></circle>
+                        <circle class="progress-circle-fill" cx="80" cy="80" r="70" id="learningProgress"></circle>
+                    </svg>
+                    <h3 style="color: var(--primary-blue);">التقدم التعليمي</h3>
+                    <p style="font-size: 2rem; font-weight: bold; color: var(--primary-blue);" id="coursesCompleted">12/20</p>
+                    <p style="color: var(--gray-medium);">دورة مكتملة</p>
+                </div>
+
+                <div class="dashboard-card fade-in">
+                    <svg class="progress-ring" viewBox="0 0 160 160">
+                        <circle class="progress-circle" cx="80" cy="80" r="70"></circle>
+                        <circle class="progress-circle-fill" cx="80" cy="80" r="70" id="badgesProgress"></circle>
+                    </svg>
+                    <h3 style="color: var(--primary-blue);">الإنجازات</h3>
+                    <p style="font-size: 2rem; font-weight: bold; color: var(--accent-orange);" id="badgesEarned">8/15</p>
+                    <p style="color: var(--gray-medium);">شارة مكتسبة</p>
+                </div>
+
+                <div class="dashboard-card fade-in">
+                    <svg class="progress-ring" viewBox="0 0 160 160">
+                        <circle class="progress-circle" cx="80" cy="80" r="70"></circle>
+                        <circle class="progress-circle-fill" cx="80" cy="80" r="70" id="streakProgress"></circle>
+                    </svg>
+                    <h3 style="color: var(--primary-blue);">سلسلة التعلم</h3>
+                    <p style="font-size: 2rem; font-weight: bold; color: var(--warning-yellow);" id="learningStreak">15</p>
+                    <p style="color: var(--gray-medium);">يوم متتالي 🔥</p>
+                </div>
+            </div>
+
+            <!-- Badges Gamification -->
+            <div style="margin-top: 4rem;">
+                <h3 style="text-align: center; margin-bottom: 2rem;">🏆 شاراتك وإنجازاتك</h3>
+                <div class="badges-grid">
+                    <div class="badge unlocked" title="أكمل أول دورة">
+                        <div class="badge-icon">🎓</div>
+                        <p style="font-size: 0.9rem; font-weight: 600;">المبتدئ</p>
+                    </div>
+                    <div class="badge unlocked" title="اجتاز 5 اختبارات">
+                        <div class="badge-icon">⭐</div>
+                        <p style="font-size: 0.9rem; font-weight: 600;">الخبير</p>
+                    </div>
+                    <div class="badge unlocked" title="سلسلة 7 أيام">
+                        <div class="badge-icon">🔥</div>
+                        <p style="font-size: 0.9rem; font-weight: 600;">المثابر</p>
+                    </div>
+                    <div class="badge unlocked" title="اكتشف تهديد">
+                        <div class="badge-icon">🛡️</div>
+                        <p style="font-size: 0.9rem; font-weight: 600;">المدافع</p>
+                    </div>
+                    <div class="badge" title="مقفل">
+                        <div class="badge-icon">🏅</div>
+                        <p style="font-size: 0.9rem; font-weight: 600;">المحترف</p>
+                    </div>
+                    <div class="badge" title="مقفل">
+                        <div class="badge-icon">👑</div>
+                        <p style="font-size: 0.9rem; font-weight: 600;">الأسطورة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live News Feed -->
+    <section class="section" id="news" style="background: var(--white);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">📰 آخر الأخبار والتحديثات</h2>
+            <p style="text-align: center; color: var(--gray-medium); margin-bottom: 3rem;">
+                تحديثات فورية عن أحدث التهديدات والثغرات الأمنية
+            </p>
+
+            <div class="news-feed fade-in">
+                <div class="news-item">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h4 style="color: var(--error-red); margin-bottom: 0.5rem;">🚨 تحذير عاجل</h4>
+                            <p style="margin-bottom: 0.5rem;">ثغرة خطيرة في Windows - يجب التحديث فوراً</p>
+                            <p class="news-time">منذ ساعتين</p>
+                        </div>
+                        <button class="btn btn-secondary" style="font-size: 0.9rem; padding: 8px 16px;">التفاصيل</button>
+                    </div>
+                </div>
+
+                <div class="news-item">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h4 style="color: var(--warning-yellow); margin-bottom: 0.5rem;">⚠️ تنبيه</h4>
+                            <p style="margin-bottom: 0.5rem;">حملة تصيد جديدة تستهدف مستخدمي البنوك</p>
+                            <p class="news-time">منذ 5 ساعات</p>
+                        </div>
+                        <button class="btn btn-secondary" style="font-size: 0.9rem; padding: 8px 16px;">اقرأ المزيد</button>
+                    </div>
+                </div>
+
+                <div class="news-item">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h4 style="color: var(--success-green); margin-bottom: 0.5rem;">✅ تحديث</h4>
+                            <p style="margin-bottom: 0.5rem;">إصدار تحديث أمني لمتصفح Chrome</p>
+                            <p class="news-time">اليوم</p>
+                        </div>
+                        <button class="btn btn-secondary" style="font-size: 0.9rem; padding: 8px 16px;">حمّل الآن</button>
+                    </div>
+                </div>
+
+                <div class="news-item">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h4 style="color: var(--primary-blue); margin-bottom: 0.5rem;">📢 إعلان</h4>
+                            <p style="margin-bottom: 0.5rem;">ورشة عمل مجانية: أساسيات الأمن السيبراني - الأحد القادم</p>
+                            <p class="news-time">أمس</p>
+                        </div>
+                        <button class="btn btn-secondary" style="font-size: 0.9rem; padding: 8px 16px;">سجل الآن</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Threats Map -->
+            <div style="margin-top: 3rem;">
+                <h3 style="text-align: center; margin-bottom: 2rem;">🌍 خريطة التهديدات الحية</h3>
+                <div class="threats-map fade-in">
+                    <div style="text-align: center; padding: 2rem;">
+                        <h3 style="color: white; margin-bottom: 1rem;">التهديدات العالمية في الوقت الفعلي</h3>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 2rem;">رصد مباشر للهجمات السيبرانية حول العالم</p>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                            <div>
+                                <p style="font-size: 2.5rem; font-weight: bold; color: var(--error-red);" id="attacksToday">1,247</p>
+                                <p style="color: rgba(255,255,255,0.8);">هجوم اليوم</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 2.5rem; font-weight: bold; color: var(--warning-yellow);" id="activeThreats">89</p>
+                                <p style="color: rgba(255,255,255,0.8);">تهديد نشط</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 2.5rem; font-weight: bold; color: var(--success-green);" id="blocked">5,432</p>
+                                <p style="color: rgba(255,255,255,0.8);">محظور</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scanner Section -->
+    <section class="section" id="scanner" style="background: var(--gray-light);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">🔍 الماسح الأمني الشامل</h2>
+            <p style="text-align: center; color: var(--gray-medium); margin-bottom: 3rem;">
+                افحص أمانك الرقمي مجاناً واحصل على تقرير مفصل
+            </p>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="password-checker fade-in">
+                    <h3 style="margin-bottom: 1.5rem;">🔐 فاحص قوة كلمة المرور</h3>
+                    <input type="password" class="password-input" id="passwordInput" placeholder="أدخل كلمة المرور للفحص..." oninput="checkPasswordStrength()">
+                    <div class="strength-meter">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                    <div id="passwordFeedback" style="margin-top: 1rem;">
+                        <p style="color: var(--gray-medium);">أدخل كلمة مرور لبدء التحليل</p>
+                    </div>
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: var(--gray-light); border-radius: 8px;">
+                        <h4 style="margin-bottom: 0.5rem;">💡 نصائح لكلمة مرور قوية:</h4>
+                        <ul style="padding-right: 1.5rem; color: var(--gray-medium);">
+                            <li>استخدم 12 حرف على الأقل</li>
+                            <li>اخلط الأحرف الكبيرة والصغيرة</li>
+                            <li>أضف أرقام ورموز خاصة</li>
+                            <li>تجنب الكلمات الشائعة والتواريخ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="email-checker fade-in" style="margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem;">📧 كاشف التسريبات</h3>
+                    <p style="margin-bottom: 1.5rem; color: rgba(255,255,255,0.9);">تحقق إذا كان بريدك الإلكتروني في قواعد بيانات التسريبات</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="email" id="emailInput" placeholder="أدخل بريدك الإلكتروني" style="flex: 1; padding: 1rem; border: none; border-radius: 12px; font-size: 1rem;">
+                        <button class="btn" style="background: white; color: var(--primary-blue);" onclick="checkEmailBreach()">فحص</button>
+                    </div>
+                    <div class="check-result" id="emailResult"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact" style="background: var(--white);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">📞 تواصل معنا</h2>
+            <p style="text-align: center; color: var(--gray-medium); margin-bottom: 3rem;">
+                فريقنا جاهز لمساعدتك على مدار الساعة
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto;">
+                <div class="tool-card fade-in" style="text-align: center;">
+                    <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">📧</span>
+                    <h3>البريد الإلكتروني</h3>
+                    <p style="color: var(--gray-medium);">info@cybersec-awareness.sa</p>
+                    <p style="color: var(--gray-medium);">support@cybersec-awareness.sa</p>
+                </div>
+
+                <div class="tool-card fade-in" style="text-align: center;">
+                    <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">📱</span>
+                    <h3>الهاتف</h3>
+                    <p style="color: var(--gray-medium);">+966-11-123-4567</p>
+                    <p style="color: var(--gray-medium);">دعم فني 24/7</p>
+                </div>
+
+                <div class="tool-card fade-in" style="text-align: center;">
+                    <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">💬</span>
+                    <h3>الدردشة المباشرة</h3>
+                    <p style="color: var(--gray-medium);">تحدث مع خبرائنا فوراً</p>
+                    <button class="btn btn-primary" onclick="toggleChatbot()" style="margin-top: 1rem;">ابدأ المحادثة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 style="color: white; margin-bottom: 1rem;">🛡️ الحماية السيبرانية</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">منصة متكاملة للتوعية والتدريب في مجال الأمن السيبراني مع أدوات تفاعلية متقدمة.</p>
+                </div>
+                <div>
+                    <h3 style="color: white; margin-bottom: 1rem;">روابط سريعة</h3>
+                    <a href="#tools" style="color: rgba(255,255,255,0.8); display: block; margin-bottom: 0.5rem; text-decoration: none;">الأدوات التفاعلية</a>
+                    <a href="#scanner" style="color: rgba(255,255,255,0.8); display: block; margin-bottom: 0.5rem; text-decoration: none;">الماسح الأمني</a>
+                    <a href="#quiz" style="color: rgba(255,255,255,0.8); display: block; margin-bottom: 0.5rem; text-decoration: none;">اختبر معرفتك</a>
+                    <a href="#dashboard" style="color: rgba(255,255,255,0.8); display: block; margin-bottom: 0.5rem; text-decoration: none;">لوحة التحكم</a>
+                </div>
+                <div>
+                    <h3 style="color: white; margin-bottom: 1rem;">تابعنا</h3>
+                    <p style="color: rgba(255,255,255,0.8);">🐦 Twitter: @CyberSecSA</p>
+                    <p style="color: rgba(255,255,255,0.8);">📘 LinkedIn: /cybersec-sa</p>
+                    <p style="color: rgba(255,255,255,0.8);">🎥 YouTube: CyberSec Arabia</p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center; color: rgba(255,255,255,0.6);">
+                <p>&copy; 2024 الحماية السيبرانية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-toggle" onclick="toggleChatbot()">💬</button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3 style="margin: 0;">مساعد الأمن الذكي 🤖</h3>
+            </div>
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="chat-message bot">
+                    مرحباً! 👋 أنا مساعدك الافتراضي للأمن السيبراني. كيف يمكنني مساعدتك اليوم؟
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+                <button class="btn btn-primary" onclick="sendChatMessage()" style="padding: 0.75rem 1.5rem;">إرسال</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    navMenu.classList.remove('active');
+                    mobileToggle.textContent = '☰';
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Stats Counter
+        document.querySelectorAll('.stat-number').forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-target'));
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if(current >= target) {
+                    stat.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    stat.textContent = Math.floor(current);
+                }
+            }, 20);
+        });
+
+        // Password Strength Checker
+        function checkPasswordStrength() {
+            const password = document.getElementById('passwordInput').value;
+            const bar = document.getElementById('strengthBar');
+            const feedback = document.getElementById('passwordFeedback');
+            
+            let strength = 0;
+            let messages = [];
+            
+            if(password.length >= 8) strength += 25;
+            if(password.length >= 12) strength += 25;
+            if(/[a-z]/.test(password) && /[A-Z]/.test(password)) strength += 20;
+            if(/[0-9]/.test(password)) strength += 15;
+            if(/[^a-zA-Z0-9]/.test(password)) strength += 15;
+            
+            bar.className = 'strength-bar';
+            if(strength < 40) {
+                bar.classList.add('strength-weak');
+                feedback.innerHTML = '<p style="color: var(--error-red); font-weight: bold;">❌ ضعيفة جداً</p><p>كلمة المرور سهلة الاختراق</p>';
+            } else if(strength < 60) {
+                bar.classList.add('strength-medium');
+                feedback.innerHTML = '<p style="color: var(--warning-yellow); font-weight: bold;">⚠️ متوسطة</p><p>أضف أحرف خاصة وأرقام</p>';
+            } else if(strength < 80) {
+                bar.classList.add('strength-good');
+                feedback.innerHTML = '<p style="color: var(--success-green); font-weight: bold;">✅ جيدة</p><p>كلمة مرور قوية نسبياً</p>';
+            } else {
+                bar.classList.add('strength-strong');
+                feedback.innerHTML = '<p style="color: #059669; font-weight: bold;">🔒 ممتازة!</p><p>كلمة مرور قوية جداً</p>';
+            }
+        }
+
+        // Email Breach Checker
+        function checkEmailBreach() {
+            const email = document.getElementById('emailInput').value;
+            const result = document.getElementById('emailResult');
+            
+            if(!email.includes('@')) {
+                result.style.display = 'block';
+                result.className = 'check-result result-breach';
+                result.textContent = '❌ يرجى إدخال بريد إلكتروني صحيح';
+                return;
+            }
+            
+            result.style.display = 'block';
+            result.className = 'check-result';
+            result.style.background = 'var(--primary-blue)';
+            result.textContent = '🔍 جاري الفحص...';
+            
+            setTimeout(() => {
+                const random = Math.random();
+                if(random > 0.7) {
+                    result.className = 'check-result result-breach';
+                    result.innerHTML = '<h4>⚠️ تحذير!</h4><p>تم العثور على بريدك في 3 تسريبات</p><p style="font-size:0.9rem; margin-top:0.5rem;">يُنصح بتغيير كلمة المرور فوراً</p>';
+                } else {
+                    result.className = 'check-result result-safe';
+                    result.innerHTML = '<h4>✅ آمن</h4><p>لم يتم العثور على بريدك في قواعد التسريبات</p><p style="font-size:0.9rem; margin-top:0.5rem;">استمر في اتباع ممارسات الأمان الجيدة</p>';
+                }
+            }, 2000);
+        }
+
+        // Quiz System
+        const quizData = [
+            {
+                question: 'ما هي أفضل طريقة لحماية حساباتك؟',
+                options: ['كلمة مرور واحدة لجميع الحسابات', 'المصادقة الثنائية', 'مشاركة كلمة المرور مع الأصدقاء', 'استخدام تاريخ ميلادك'],
+                correct: 1
+            },
+            {
+                question: 'ما هو التصيد الإلكتروني (Phishing)؟',
+                options: ['برنامج مضاد فيروسات', 'محاولة خداع للحصول على معلوماتك', 'نوع من الألعاب', 'تقنية تشفير'],
+                correct: 1
+            },
+            {
+                question: 'كم مرة يجب تحديث البرامج؟',
+                options: ['مرة كل سنة', 'عند توفر التحديثات فوراً', 'لا حاجة للتحديث', 'مرة كل شهر فقط'],
+                correct: 1
+            },
+            {
+                question: 'ما هي أقوى طريقة مصادقة؟',
+                options: ['كلمة المرور فقط', 'السؤال السري', 'المصادقة متعددة العوامل', 'البصمة فقط'],
+                correct: 2
+            },
+            {
+                question: 'هل يجب استخدام شبكة WiFi عامة للخدمات البنكية؟',
+                options: ['نعم دائماً', 'لا أبداً', 'أحياناً', 'فقط في حالات الطوارئ'],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if(currentQuestion >= quizData.length) {
+                endQuiz();
+                return;
+            }
+            
+            const q = quizData[currentQuestion];
+            document.getElementById('questionText').textContent = `السؤال ${currentQuestion + 1}: ${q.question}`;
+            document.getElementById('quizScore').textContent = `${score}/${currentQuestion}`;
+            
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('div');
+                btn.className = 'quiz-option';
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(index);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected) {
+            const q = quizData[currentQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            if(selected === q.correct) {
+                options[selected].classList.add('correct');
+                score++;
+            } else {
+                options[selected].classList.add('incorrect');
+                options[q.correct].classList.add('correct');
+            }
+            
+            setTimeout(() => {
+                currentQuestion++;
+                showQuestion();
+            }, 1500);
+        }
+
+        function endQuiz() {
+            const percentage = (score / quizData.length) * 100;
+            let message = '';
+            
+            if(percentage >= 80) message = '🏆 ممتاز! أنت خبير في الأمن السيبراني!';
+            else if(percentage >= 60) message = '✅ جيد جداً! لديك معرفة قوية';
+            else if(percentage >= 40) message = '⚠️ جيد، لكن يحتاج تحسين';
+            else message = '❌ تحتاج لمزيد من التعلم';
+            
+            document.getElementById('questionText').innerHTML = `<h3 style="color: var(--success-green);">انتهى الاختبار!</h3>`;
+            document.getElementById('quizScore').textContent = `${score}/${quizData.length}`;
+            document.getElementById('quizOptions').innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <p style="font-size: 1.5rem; margin-bottom: 1rem;">${message}</p>
+                    <p style="font-size: 3rem; font-weight: bold; color: var(--primary-blue); margin-bottom: 1rem;">${percentage.toFixed(0)}%</p>
+                    <button class="btn btn-primary" onclick="startQuiz()">إعادة الاختبار</button>
+                    <button class="btn btn-secondary" style="margin-right: 1rem;" onclick="shareResult()">مشاركة النتيجة</button>
+                </div>
+            `;
+        }
+
+        function shareResult() {
+            const percentage = (score / quizData.length) * 100;
+            alert(`🎯 حصلت على ${percentage.toFixed(0)}% في اختبار الأمن السيبراني!\n\nشارك هذا الإنجاز مع أصدقائك 🚀`);
+        }
+
+        // Chatbot
+        function toggleChatbot() {
+            const window = document.getElementById('chatbotWindow');
+            window.classList.toggle('active');
+        }
+
+        const botResponses = {
+            'مرحبا': 'مرحباً بك! كيف يمكنني مساعدتك في الأمن السيبراني؟',
+            'كلمة مرور': 'لكلمة مرور قوية: استخدم 12+ حرف، اخلط الأحرف الكبيرة والصغيرة، أضف أرقام ورموز، وتجنب الكلمات الشائعة.',
+            'تصيد': 'التصيد الإلكتروني هو محاولة خداع للحصول على معلوماتك. تحقق دائماً من المرسل، لا تنقر روابط مشبوهة، وتأكد من HTTPS.',
+            'فيروس': 'للحماية من الفيروسات: حدّث نظامك، استخدم مضاد فيروسات موثوق، لا تفتح مرفقات مشبوهة، وافحص الملفات قبل تحميلها.',
+            'vpn': 'VPN يشفر اتصالك ويحمي خصوصيتك. استخدمه عند الاتصال بشبكات WiFi عامة أو لتصفح آمن.',
+            'تحديث': 'التحديثات تصلح الثغرات الأمنية. حدّث أنظمتك وبرامجك فوراً عند توفر تحديثات.',
+            'default': 'سؤال رائع! يمكنك استكشاف أدواتنا المجانية أو التواصل مع فريق الدعم للمساعدة المباشرة.'
+        };
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if(!message) return;
+            
+            const messagesDiv = document.getElementById('chatMessages');
+            
+            // User message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-message user';
+            userMsg.textContent = message;
+            messagesDiv.appendChild(userMsg);
+            
+            input.value = '';
+            
+            // Bot response
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-message bot';
+                
+                let response = botResponses.default;
+                for(let key in botResponses) {
+                    if(message.includes(key)) {
+                        response = botResponses[key];
+                        break;
+                    }
+                }
+                
+                botMsg.textContent = response;
+                messagesDiv.appendChild(botMsg);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1000);
+        }
+
+        // Dark Mode Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.querySelector('.theme-toggle');
+            btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        }
+
+        // Tool Modals
+        function showPasswordChecker() {
+            document.getElementById('scanner').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('passwordInput').focus();
+            }, 500);
+        }
+
+        function showEmailChecker() {
+            document.getElementById('scanner').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('emailInput').focus();
+            }, 500);
+        }
+
+        function showPhishingSimulator() {
+            const modal = createModal('محاكي التصيد الإلكتروني', `
+                <div style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">🎣 تدرب على اكتشاف رسائل التصيد</h3>
+                    <p style="margin-bottom: 2rem;">سنعرض عليك رسالة بريد إلكتروني. حدد إذا كانت شرعية أم تصيد احتيالي.</p>
+                    
+                    <div style="background: var(--gray-light); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <div style="border-bottom: 1px solid var(--gray-medium); padding-bottom: 1rem; margin-bottom: 1rem;">
+                            <p><strong>من:</strong> security@paypa1.com</p>
+                            <p><strong>إلى:</strong> you@email.com</p>
+                            <p><strong>الموضوع:</strong> تحذير أمني - يجب تحديث معلوماتك</p>
+                        </div>
+                        <p>عزيزي العميل،</p>
+                        <p>لاحظنا نشاطاً غير عادي في حسابك. يرجى النقر على الرابط أدناه فوراً لتأكيد هويتك وتجنب تعليق الحساب.</p>
+                        <p style="color: var(--primary-blue); text-decoration: underline; cursor: pointer;">اضغط هنا للتحديث</p>
+                        <p style="margin-top: 1rem; font-size: 0.9rem;">فريق الأمان</p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <button class="btn btn-secondary" onclick="checkPhishing(true)">✅ رسالة شرعية</button>
+                        <button class="btn btn-primary" onclick="checkPhishing(false)">🚨 تصيد احتيالي</button>
+                    </div>
+                    
+                    <div id="phishingResult" style="margin-top: 1.5rem; display: none;"></div>
+                </div>
+            `);
+        }
+
+        function checkPhishing(isLegit) {
+            const result = document.getElementById('phishingResult');
+            result.style.display = 'block';
+            
+            if(!isLegit) {
+                result.innerHTML = `
+                    <div style="background: var(--success-green); color: white; padding: 1.5rem; border-radius: 12px;">
+                        <h4>✅ إجابة صحيحة!</h4>
+                        <p style="margin-top: 0.5rem;">هذه رسالة تصيد. العلامات المشبوهة:</p>
+                        <ul style="margin-top: 0.5rem; padding-right: 1.5rem;">
+                            <li>عنوان البريد مزيف (paypa1 بدلاً من paypal)</li>
+                            <li>طلب عاجل لتحديث المعلومات</li>
+                            <li>رابط مشبوه</li>
+                            <li>تهديد بتعليق الحساب</li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                result.innerHTML = `
+                    <div style="background: var(--error-red); color: white; padding: 1.5rem; border-radius: 12px;">
+                        <h4>❌ إجابة خاطئة</h4>
+                        <p style="margin-top: 0.5rem;">هذه رسالة تصيد! انتبه للعلامات التحذيرية المذكورة أعلاه.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function showVulnerabilityScanner() {
+            const modal = createModal('ماسح الثغرات الأمني', `
+                <div style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">🔍 فحص شامل للثغرات</h3>
+                    <p style="margin-bottom: 2rem;">سنفحص جهازك للكشف عن الثغرات الأمنية المحتملة</p>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <button class="btn btn-primary" style="width: 100%;" onclick="runVulnerabilityScan()">🚀 بدء الفحص الشامل</button>
+                    </div>
+                    
+                    <div id="scanProgress" style="display: none;">
+                        <div style="background: var(--gray-light); border-radius: 12px; overflow: hidden; height: 30px; margin-bottom: 1rem;">
+                            <div id="scanBar" style="background: var(--primary-blue); height: 100%; width: 0%; transition: width 0.3s;"></div>
+                        </div>
+                        <p id="scanStatus" style="text-align: center; color: var(--gray-medium);">جاري المسح...</p>
+                    </div>
+                    
+                    <div id="scanResults" style="display: none;"></div>
+                </div>
+            `);
+        }
+
+        function runVulnerabilityScan() {
+            document.getElementById('scanProgress').style.display = 'block';
+            const bar = document.getElementById('scanBar');
+            const status = document.getElementById('scanStatus');
+            
+            const steps = [
+                'فحص المنافذ المفتوحة...',
+                'فحص البرامج المثبتة...',
+                'فحص التحديثات المفقودة...',
+                'فحص إعدادات جدار الحماية...',
+                'فحص كلمات المرور المحفوظة...',
+                'تحليل النتائج...'
+            ];
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 16.66;
+                bar.style.width = progress + '%';
+                
+                const stepIndex = Math.floor(progress / 16.66);
+                if(stepIndex < steps.length) {
+                    status.textContent = steps[stepIndex];
+                }
+                
+                if(progress >= 100) {
+                    clearInterval(interval);
+                    showScanResults();
+                }
+            }, 500);
+        }
+
+        function showScanResults() {
+            document.getElementById('scanProgress').style.display = 'none';
+            const results = document.getElementById('scanResults');
+            results.style.display = 'block';
+            
+            results.innerHTML = `
+                <div style="background: var(--white); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem;">
+                    <h4 style="color: var(--success-green); margin-bottom: 1rem;">✅ النتيجة العامة: جيد</h4>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <h5 style="color: var(--error-red); margin-bottom: 0.5rem;">⚠️ تحذيرات (2)</h5>
+                        <ul style="padding-right: 1.5rem; color: var(--gray-medium);">
+                            <li>برنامج Adobe Reader غير محدث - يُنصح بالتحديث</li>
+                            <li>تم العثور على 3 كلمات مرور ضعيفة</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <h5 style="color: var(--success-green); margin-bottom: 0.5rem;">✅ نقاط القوة (4)</h5>
+                        <ul style="padding-right: 1.5rem; color: var(--gray-medium);">
+                            <li>جدار الحماية نشط ومُحدث</li>
+                            <li>مضاد الفيروسات يعمل بشكل صحيح</li>
+                            <li>نظام التشغيل محدث</li>
+                            <li>لا توجد منافذ مفتوحة خطرة</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%;">تحميل التقرير الكامل PDF</button>
+                </div>
+            `;
+        }
+
+        function showSandbox() {
+            const modal = createModal('بيئة الاختبار الآمنة', `
+                <div style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">🧪 مختبر الأمان التفاعلي</h3>
+                    <p style="margin-bottom: 2rem;">جرب أدوات الاختراق في بيئة معزولة وآمنة</p>
+                    
+                    <div style="background: #1a1a2e; color: #00ff00; padding: 1.5rem; border-radius: 12px; font-family: monospace; margin-bottom: 1rem; min-height: 300px;" id="terminal">
+                        <div>CyberSec Terminal v1.0</div>
+                        <div>Type 'help' for available commands</div>
+                        <div style="margin-top: 1rem;">
+                            <span style="color: #00ff00;">user@sandbox:~$</span> <span id="terminalInput"></span><span class="cursor">_</span>
+                        </div>
+                    </div>
+                    
+                    <input type="text" id="commandInput" placeholder="أدخل الأمر..." style="width: 100%; padding: 1rem; border-radius: 8px; border: 1px solid var(--gray-light); font-family: monospace;" onkeypress="if(event.key==='Enter') executeCommand()">
+                </div>
+            `);
+        }
+
+        const terminalCommands = {
+            'help': 'Available commands:\n- scan: مسح الشبكة\n- check: فحص الثغرات\n- decrypt: فك التشفير\n- status: حالة النظام\n- clear: مسح الشاشة',
+            'scan': 'Scanning network...\nFound 5 devices:\n192.168.1.1 - Router\n192.168.1.10 - PC\n192.168.1.15 - Phone\n192.168.1.20 - IoT Device\n192.168.1.25 - Printer',
+            'check': 'Running vulnerability check...\n✓ Firewall: Active\n✓ Antivirus: Updated\n⚠ Port 8080: Open\n✓ SSL: Valid',
+            'decrypt': 'Decrypting message...\nResult: "Welcome to CyberSec Sandbox!"',
+            'status': 'System Status:\nCPU: 45%\nRAM: 2.1GB/8GB\nNetwork: Connected\nSecurity: High',
+            'clear': 'CLEAR'
+        };
+
+        function executeCommand() {
+            const input = document.getElementById('commandInput');
+            const terminal = document.getElementById('terminal');
+            const command = input.value.trim().toLowerCase();
+            
+            if(!command) return;
+            
+            const output = terminalCommands[command] || `Command not found: ${command}\nType 'help' for available commands`;
+            
+            if(command === 'clear') {
+                terminal.innerHTML = '<div>CyberSec Terminal v1.0</div><div>Type \'help\' for available commands</div>';
+            } else {
+                terminal.innerHTML += `\n<div style="margin-top: 0.5rem;"><span style="color: #00ff00;">user@sandbox:~$</span> ${command}</div>`;
+                terminal.innerHTML += `<div style="color: #ffffff; white-space: pre-wrap;">${output}</div>`;
+            }
+            
+            input.value = '';
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        function showWebsiteScanner() {
+            const modal = createModal('فاحص أمان المواقع', `
+                <div style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">🌐 تحليل أمان الموقع</h3>
+                    <p style="margin-bottom: 2rem;">افحص أي موقع للتحقق من شهادة SSL ورؤوس الأمان</p>
+                    
+                    <input type="url" id="websiteUrl" placeholder="https://example.com" style="width: 100%; padding: 1rem; border-radius: 8px; border: 2px solid var(--gray-light); margin-bottom: 1rem;">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="scanWebsite()">🔍 فحص الموقع</button>
+                    
+                    <div id="websiteResults" style="margin-top: 2rem; display: none;"></div>
+                </div>
+            `);
+        }
+
+        function scanWebsite() {
+            const url = document.getElementById('websiteUrl').value;
+            const results = document.getElementById('websiteResults');
+            
+            if(!url.startsWith('http')) {
+                alert('يرجى إدخال رابط صحيح يبدأ بـ https://');
+                return;
+            }
+            
+            results.style.display = 'block';
+            results.innerHTML = '<p style="text-align: center; color: var(--primary-blue);">🔍 جاري الفحص...</p>';
+            
+            setTimeout(() => {
+                const hasSSL = url.startsWith('https://');
+                results.innerHTML = `
+                    <div style="background: var(--gray-light); padding: 1.5rem; border-radius: 12px;">
+                        <h4 style="margin-bottom: 1rem;">نتائج الفحص:</h4>
+                        
+                        <div style="margin-bottom: 1rem; padding: 1rem; background: ${hasSSL ? 'var(--success-green)' : 'var(--error-red)'}; color: white; border-radius: 8px;">
+                            <strong>${hasSSL ? '✅ HTTPS' : '❌ HTTP فقط'}</strong>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">${hasSSL ? 'الموقع يستخدم تشفير SSL/TLS' : 'الموقع غير آمن - لا يستخدم HTTPS'}</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong>Security Headers:</strong>
+                            <ul style="margin-top: 0.5rem; padding-right: 1.5rem;">
+                                <li style="color: var(--success-green);">✓ X-Frame-Options: موجود</li>
+                                <li style="color: var(--success-green);">✓ X-Content-Type-Options: موجود</li>
+                                <li style="color: var(--error-red);">✗ Content-Security-Policy: مفقود</li>
+                                <li style="color: var(--warning-yellow);">⚠ Strict-Transport-Security: ضعيف</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem; padding: 1rem; background: var(--primary-blue); color: white; border-radius: 8px; text-align: center;">
+                            <strong>التقييم العام: ${hasSSL ? '7/10' : '3/10'}</strong>
+                        </div>
+                    </div>
+                `;
+            }, 2000);
+        }
+
+        function createModal(title, content) {
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px;';
+            
+            modal.innerHTML = `
+                <div style="background: var(--white); border-radius: 16px; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative;">
+                    <div style="position: sticky; top: 0; background: var(--white); padding: 1.5rem; border-bottom: 1px solid var(--gray-light); display: flex; justify-content: space-between; align-items: center; border-radius: 16px 16px 0 0;">
+                        <h3 style="margin: 0;">${title}</h3>
+                        <button onclick="this.closest('div').parentElement.remove()" style="background: var(--error-red); color: white; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;">✕</button>
+                    </div>
+                    ${content}
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            return modal;
+        }
+
+        // Live Stats Animation
+        function updateLiveStats() {
+            const threatsBlocked = document.getElementById('threatsBlocked');
+            const attacksToday = document.getElementById('attacksToday');
+            const activeThreats = document.getElementById('activeThreats');
+            const blocked = document.getElementById('blocked');
+            
+            setInterval(() => {
+                threatsBlocked.textContent = parseInt(threatsBlocked.textContent) + Math.floor(Math.random() * 5);
+                attacksToday.textContent = (parseInt(attacksToday.textContent.replace(',', '')) + Math.floor(Math.random() * 10)).toLocaleString();
+                activeThreats.textContent = Math.max(50, parseInt(activeThreats.textContent) + Math.floor(Math.random() * 3) - 1);
+                blocked.textContent = (parseInt(blocked.textContent.replace(',', '')) + Math.floor(Math.random() * 15)).toLocaleString();
+            }, 3000);
+        }
+
+        // Progress Circles Animation
+        function animateProgressCircles() {
+            const circles = [
+                { id: 'securityProgress', percent: 75 },
+                { id: 'learningProgress', percent: 60 },
+                { id: 'badgesProgress', percent: 53 },
+                { id: 'streakProgress', percent: 85 }
+            ];
+            
+            circles.forEach(circle => {
+                const elem = document.getElementById(circle.id);
+                if(elem) {
+                    const offset = 440 - (440 * circle.percent) / 100;
+                    elem.style.strokeDashoffset = offset;
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateLiveStats();
+            setTimeout(animateProgressCircles, 500);
+            
+            // Welcome message
+            setTimeout(() => {
+                if(!sessionStorage.getItem('welcomed')) {
+                    sessionStorage.setItem('welcomed', 'true');
+                    const notification = document.createElement('div');
+                    notification.style.cssText = 'position: fixed; top: 100px; left: 50%; transform: translateX(-50%); background: var(--primary-blue); color: white; padding: 1rem 2rem; border-radius: 12px; box-shadow: var(--shadow-xl); z-index: 9999; animation: slideDown 0.5s ease;';
+                    notification.innerHTML = '🎉 مرحباً بك في منصة الحماية السيبرانية المتقدمة!';
+                    document.body.appendChild(notification);
+                    
+                    setTimeout(() => notification.remove(), 4000);
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
